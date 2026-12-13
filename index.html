@@ -1,38 +1,248 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NOM101 e-Solution | ระบบบริหารจัดการกลาง สำนักปลัด อบต.หน่อม</title>
+  <meta name="description" content="ระบบแจ้งเตือนและจัดการวาระงานผู้บริหาร สำนักปลัด องค์การบริหารส่วนตำบลหน่อม อ.อาจสามารถ จ.ร้อยเอ็ด">
+  <meta name="theme-color" content="#06c755">
+
+  <!-- ไอคอนสำหรับแท็บเว็บ & ปักหมุดหน้าจอโทรศัพท์ / Desktop -->
+  <link rel="icon" type="image/png" href="https://arm9879-dev.github.io/images/logo-nom-main.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://arm9879-dev.github.io/images/logo-nom-main.png">
   <link rel="manifest" href="./manifest.json">
-  <title>NOM101 e-Solution</title>
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="NOM101">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- การ์ดตัวอย่างเวลาส่งลิงก์ใน LINE / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NOM101 e-Solution | ระบบบริหารจัดการกลาง สำนักปลัด อบต.หน่อม">
+  <meta property="og:description" content="ระบบแจ้งเตือนและจัดการวาระงานผู้บริหาร องค์การบริหารส่วนตำบลหน่อม อ.อาจสามารถ จ.ร้อยเอ็ด">
+  <meta property="og:image" content="https://arm9879-dev.github.io/images/logo-nom-main.png">
+  <meta property="og:url" content="https://arm9879-dev.github.io/e-Solution/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
+    :root {
+      --green: #06c755;
+      --green-dark: #059669;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 1.5rem;
-      box-sizing: border-box;
-      color: #1f2937;
-      background: #fff;
-      font: 16px/1.5 system-ui, sans-serif;
-      text-align: center;
+      min-height: 100dvh;
+      font-family: 'Kanit', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #ecfdf5 0%, var(--bg) 55%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-
-    a {
-      color: #0969da;
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 24px 24px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    .logo-wrap {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      border: 2px solid #bbf7d0;
+      box-shadow: 0 6px 18px rgba(6, 199, 85, 0.16);
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+    }
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sub {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .status {
+      margin: 18px 0 16px;
+      font-size: 0.85rem;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #d1fae5;
+      border-top-color: var(--green);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--green);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.1s ease;
+    }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-secondary {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background: #f8fafc; color: var(--text); }
+    .pin-guide {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      font-size: 0.8rem;
+      text-align: left;
+      line-height: 1.55;
+    }
+    .pin-guide.show { display: block; }
+    .foot {
+      margin-top: 18px;
+      font-size: 0.72rem;
+      color: #94a3b8;
     }
   </style>
 </head>
 <body>
-  <main>
-    <p>กำลังเปิด NOM101 e-Solution…</p>
-    <p>หากหน้าไม่เปลี่ยนโดยอัตโนมัติ <a id="open-app" href="https://script.google.com/macros/s/AKfycbzjBSmkFOJOkZmcADcLZAsQD9HkZ8MxjZmaD6iA5bB9kyyx73_XpIkNzzclBjdlJtPj2A/exec">คลิกเพื่อเปิดระบบ</a></p>
+  <main class="card">
+    <div class="logo-wrap">
+      <img src="https://arm9879-dev.github.io/images/logo-nom-main.png" alt="โลโก้ อบต.หน่อม">
+    </div>
+    <h1>NOM101 e-Solution</h1>
+    <p class="sub">ระบบบริหารจัดการกลาง สำนักปลัด อบต.หน่อม</p>
+
+    <div class="status" id="statusBox">
+      <span class="spinner" id="spinnerEl" aria-hidden="true"></span>
+      <span id="statusText">กำลังเข้าสู่ระบบ...</span>
+    </div>
+
+    <a id="enterBtn" class="btn-primary" href="#">เข้าสู่ระบบทันที</a>
+    <button type="button" id="pauseBtn" class="btn-secondary">หยุดชั่วคราว (เพื่อปักหมุดหน้าจอ)</button>
+
+    <div class="pin-guide" id="pinGuide">
+      <strong>วิธีบันทึกเป็นไอคอนหน้าจอ:</strong><br>
+      • <b>iPhone (Safari):</b> กดปุ่ม แชร์ ⎙ → เพิ่มไปยังหน้าจอโฮม<br>
+      • <b>Android (Chrome):</b> กดจุด ⋮ มุมขวาบน → เพิ่มลงในหน้าจอหลัก<br>
+      • <b>คอมพิวเตอร์ (Chrome/Edge):</b> กดจุด ⋮ → บันทึกและแชร์ → สร้างทางลัด (ติ๊กเปิดเป็นหน้าต่าง)
+    </div>
+
+    <div class="foot">องค์การบริหารส่วนตำบลหน่อม อ.อาจสามารถ จ.ร้อยเอ็ด</div>
   </main>
+
   <script>
-    const appUrl = "https://script.google.com/macros/s/AKfycbzjBSmkFOJOkZmcADcLZAsQD9HkZ8MxjZmaD6iA5bB9kyyx73_XpIkNzzclBjdlJtPj2A/exec";
-    window.location.replace(appUrl);
+    (function () {
+      // เมื่อมีการ Deploy เวอร์ชันใหม่ที่เปลี่ยน URL ให้แก้ที่บรรทัดนี้จุดเดียวครับ
+      var GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbzjBSmkFOJOkZmcADcLZAsQD9HkZ8MxjZmaD6iA5bB9kyyx73_XpIkNzzclBjdlJtPj2A/exec';
+
+      var params = new URLSearchParams(window.location.search);
+      var isPinMode = params.get('pin') === '1';
+      if (isPinMode) {
+        params.delete('pin');
+        try {
+          var clean = window.location.pathname + (params.toString() ? '?' + params.toString() : '');
+          window.history.replaceState(null, '', clean);
+        } catch (e) {}
+      }
+
+      var targetUrl = GAS_EXEC_URL;
+      var qs = params.toString();
+      if (qs) {
+        targetUrl += (GAS_EXEC_URL.indexOf('?') !== -1 ? '&' : '?') + qs;
+      }
+
+      var enterBtn = document.getElementById('enterBtn');
+      var pauseBtn = document.getElementById('pauseBtn');
+      var statusText = document.getElementById('statusText');
+      var spinnerEl = document.getElementById('spinnerEl');
+      var pinGuide = document.getElementById('pinGuide');
+
+      enterBtn.href = targetUrl;
+
+      var isStandalone = (window.navigator.standalone === true) ||
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+
+      var timerId = null;
+
+      function pauseForPin() {
+        if (timerId) {
+          clearTimeout(timerId);
+          timerId = null;
+        }
+        spinnerEl.style.display = 'none';
+        statusText.textContent = 'พร้อมสำหรับบันทึกไอคอนหน้าจอแล้ว';
+        pinGuide.classList.add('show');
+        pauseBtn.style.display = 'none';
+      }
+
+      pauseBtn.addEventListener('click', pauseForPin);
+
+      if (isStandalone) {
+        window.location.replace(targetUrl);
+      } else if (isPinMode) {
+        pauseForPin();
+      } else {
+        timerId = setTimeout(function () {
+          window.location.replace(targetUrl);
+        }, 900);
+      }
+    })();
   </script>
 </body>
 </html>
