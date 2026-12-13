@@ -1,11 +1,26 @@
 {
-  "name": "NOM101 e-Solution",
-  "short_name": "e-Solution",
-  "description": "ระบบจัดการวาระงานและการแจ้งเตือน",
-  "lang": "th",
-  "start_url": "./",
-  "scope": "./",
+  "name": "NOM101 e-Solution | ระบบบริหารจัดการกลาง สำนักปลัด อบต.หน่อม",
+  "short_name": "NOM101",
+  "description": "ระบบแจ้งเตือนและจัดการวาระงานผู้บริหาร สำนักปลัด องค์การบริหารส่วนตำบลหน่อม อ.อาจสามารถ จ.ร้อยเอ็ด",
+  "start_url": "/e-Solution/",
+  "scope": "/e-Solution/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#ffffff"
+  "theme_color": "#06c755",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "https://arm9879-dev.github.io/images/logo-nom-main.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://arm9879-dev.github.io/images/logo-nom-main.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
