@@ -1,0 +1,11 @@
+{
+  "name": "NOM101 e-Solution",
+  "short_name": "e-Solution",
+  "description": "ระบบจัดการวาระงานและการแจ้งเตือน",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff"
+}
