@@ -11,13 +11,13 @@
   "lang": "th",
   "icons": [
     {
-      "src": "https://arm9879-dev.github.io/images/logo-nom-main.png",
+      "src": "https://arm9879-dev.github.io/images/logo-agenda-nom1.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://arm9879-dev.github.io/images/logo-nom-main.png",
+      "src": "https://arm9879-dev.github.io/images/logo-agenda-nom2.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
